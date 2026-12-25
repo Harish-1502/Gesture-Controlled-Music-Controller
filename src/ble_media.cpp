@@ -28,7 +28,11 @@ ErrorCode ble_media_send_checked(GestureEvent event) {
 }
 
 bool ble_media_is_connected() {
-    return bleKeyboard.isConnected();
+    #ifdef INJECT_BLE_DISCONNECT
+        return false;  
+    #else
+        return bleKeyboard.isConnected();
+    #endif    
 }
 
 void ble_media_send(GestureEvent event) {
